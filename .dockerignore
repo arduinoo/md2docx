@@ -1,0 +1,14 @@
+*.bat
+__pycache__/
+*.pyc
+.git/
+assets/
+test/
+*.docx
+!company-template.docx
+image.png
+test_output.docx
+gradio_app.py
+puppeteer-config.json
+packages.txt
+README.md
