@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-cd /d "%~dp0"
+cd /d "%~dp0\.."
 title Markdown to Word 转换工具
 
 where python >nul 2>nul

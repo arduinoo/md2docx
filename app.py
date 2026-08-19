@@ -15,7 +15,7 @@ from converter import convert, ConversionError
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
-DEFAULT_TEMPLATE = os.path.join(BASE_DIR, "company-template.docx")
+DEFAULT_TEMPLATE = os.path.join(BASE_DIR, "templates", "company-template.docx")
 
 IMG_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".svg", ".webp"}
 

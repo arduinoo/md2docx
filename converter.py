@@ -755,7 +755,7 @@ if __name__ == "__main__":
     import sys
 
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    DEFAULT_TEMPLATE = os.path.join(BASE_DIR, "company-template.docx")
+    DEFAULT_TEMPLATE = os.path.join(BASE_DIR, "templates", "company-template.docx")
 
     parser = argparse.ArgumentParser(
         description="Markdown -> Word 转换工具（遵循模板样式，自动生成封面+目录，渲染 mermaid）",

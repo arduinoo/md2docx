@@ -1,0 +1,22 @@
+# Python 字节码缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 虚拟环境
+.venv/
+venv/
+
+# 运行时日志
+*.log
+flask.log
+
+# 公网隧道临时文件
+公网链接.txt
+
+# 测试输出
+test_output.docx
+
+# 编辑器/系统
+.DS_Store
+Thumbs.db

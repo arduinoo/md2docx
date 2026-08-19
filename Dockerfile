@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt gunicorn
 # ── 应用代码 ──
 COPY app.py converter.py ./
 COPY static/ ./static/
-COPY company-template.docx ./
+COPY templates/company-template.docx ./templates/
 
 ENV PYTHONUNBUFFERED=1
 EXPOSE 8080

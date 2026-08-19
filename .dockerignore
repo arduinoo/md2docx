@@ -2,10 +2,11 @@
 __pycache__/
 *.pyc
 .git/
-assets/
 test/
+tests/
+assets/
 *.docx
-!company-template.docx
+!templates/company-template.docx
 image.png
 test_output.docx
 gradio_app.py

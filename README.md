@@ -18,24 +18,45 @@
 md-to-doc/
 ├── app.py                 # Flask 网页服务（本地/部署用）
 ├── converter.py           # 转换核心逻辑
-├── static/index.html      # 网页界面（拖拽上传 + 元数据填写）
+├── puppeteer-config.json  # mmdc puppeteer 配置（本地 Mermaid 渲染用）
+├── requirements.txt       # Python 依赖
 ├── Dockerfile             # Docker 部署（pandoc + Python + gunicorn）
 ├── .dockerignore
-├── requirements.txt       # Python 依赖
-├── company-template.docx  # 公司 Word 模板
-├── start.bat              # 本地启动脚本（检查依赖 + 启动服务）
-├── start-public.bat      # 公网启动脚本（Flask + Cloudflare Tunnel）
-├── md2docx.bat            # 命令行入口
-├── deploy.bat             # 服务器部署脚本
-├── puppeteer-config.json  # mmdc puppeteer 配置（Docker 用）
-└── gradio_app.py          # Gradio 版本（Hugging Face Spaces 用）
+├── .gitignore
+├── static/
+│   └── index.html         # 网页界面（拖拽上传 + 元数据填写）
+├── templates/
+│   └── company-template.docx  # 公司 Word 模板
+├── scripts/
+│   ├── deploy.bat         # 本地启动脚本（检查依赖 + 启动服务）
+│   ├── md2docx.bat       # 命令行入口
+│   └── start-public.bat  # 公网启动脚本（Flask + Cloudflare Tunnel）
+└── tests/
+    ├── image.png          # 测试用图片
+    └── markdown转换测试文档.md  # 测试文档
 ```
+
+## 脚本说明
+
+| 脚本 | 用途 | 使用方式 |
+|------|------|----------|
+| `scripts/deploy.bat` | **本地网页服务**：检查 Python/pandoc/Node.js 依赖并安装，启动 Flask 服务到 `http://127.0.0.1:8090` | 双击运行 |
+| `scripts/md2docx.bat` | **命令行转换**：检查依赖后调用 `converter.py` 将单个 .md 文件转为 .docx | 拖拽 .md 文件到 .bat，或 `md2docx.bat 文档.md` |
+| `scripts/start-public.bat` | **公网服务**：启动 Flask + Cloudflare 隧道，生成临时公网链接（仅显示链接，过滤冗余日志） | 双击运行，关闭窗口即停止 |
+
+## 在线服务
+
+已部署在 Railway，可直接访问（固定 URL，电脑不用开）：
+
+> **https://md2docx-production.up.railway.app/**
+
+打开即用，上传 Markdown 文件即可下载符合模板的 Word 文档。
 
 ## 本地使用
 
 ### 网页工具
 
-双击 `start.bat`，自动检查 Python / pandoc 依赖并启动服务，浏览器访问 `http://127.0.0.1:8090`。
+双击 `scripts/deploy.bat`，自动检查 Python / pandoc / Node.js 依赖并启动服务，浏览器访问 `http://127.0.0.1:8090`。
 
 ### 命令行
 
@@ -57,7 +78,7 @@ python converter.py --help
 
 ### 方案一：Cloudflare Tunnel（免费，不绑卡）
 
-双击 `start-public.bat`，自动启动 Flask 服务 + Cloudflare 隧道，生成公网链接。
+双击 `scripts/start-public.bat`，自动启动 Flask 服务 + Cloudflare 隧道，生成公网链接。
 
 - 免费、不绑卡、无需域名
 - 需要电脑保持开机
