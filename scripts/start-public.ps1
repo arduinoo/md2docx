@@ -50,9 +50,14 @@ if (-not (Test-Path $cfPath)) {
 }
 Write-Host "  [OK] cloudflared 已就绪" -ForegroundColor Green
 
-# -- 安装 Python 依赖 --
-Write-Host "  正在检查 Python 依赖..." -ForegroundColor Yellow
-try { python -m pip install -r requirements.txt -q 2>&1 | Out-Null } catch {}
+# -- 检查/安装 Python 依赖（已安装则跳过）--
+python -c "import flask, docx, requests, lxml" 2>$null
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "  正在安装 Python 依赖..." -ForegroundColor Yellow
+    try { python -m pip install -r requirements.txt -q 2>&1 | Out-Null } catch {}
+} else {
+    Write-Host "  [OK] Python 依赖已安装" -ForegroundColor Green
+}
 
 # -- 0. 清理残留进程（多次点击时先停掉旧的，避免端口冲突/多隧道）--
 Get-CimInstance Win32_Process -Filter "name='cloudflared.exe'" -ErrorAction SilentlyContinue |

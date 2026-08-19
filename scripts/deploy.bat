@@ -1,67 +1,69 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0\.."
-title Markdown to Word 部署脚本
+title Markdown to Word - Deploy
 
 echo ============================================
-echo   Markdown to Word 服务端部署
+echo   Markdown to Word - Deploy
 echo ============================================
 echo.
 
-REM -- 检查 Python --
+REM -- Check Python --
 where python >nul 2>nul
 if errorlevel 1 (
-    echo [错误] 未检测到 Python。请安装 Python 3.9+ 并加入 PATH。
+    echo [ERROR] Python not found. Please install Python 3.9+ and add to PATH.
     pause
     exit /b 1
 )
-echo [OK] Python 已安装
+echo [OK] Python installed
 
-REM -- 检查 pandoc --
+REM -- Check pandoc --
 where pandoc >nul 2>nul
 if errorlevel 1 (
-    echo [错误] 未检测到 pandoc。请安装 pandoc：
+    echo [ERROR] pandoc not found. Install with:
     echo        winget install JohnMacFarlane.Pandoc
     pause
     exit /b 1
 )
-echo [OK] pandoc 已安装
+echo [OK] pandoc installed
 
-REM -- 检查 Node.js --
+REM -- Check Node.js --
 where node >nul 2>nul
 if errorlevel 1 (
-    echo [错误] 未检测到 Node.js。请安装 Node.js 18+：
+    echo [ERROR] Node.js not found. Please install Node.js 18+ with:
     echo        winget install OpenJS.NodeJS.LTS
     pause
     exit /b 1
 )
-echo [OK] Node.js 已安装
+echo [OK] Node.js installed
 
-REM -- 安装 Python 依赖 --
-echo.
-echo 正在安装 Python 依赖...
-python -m pip install -r requirements.txt -q
-echo [OK] Python 依赖已安装
+REM -- Check / Install Python deps (skip if already installed) --
+python -c "import flask, docx, requests, lxml" 2>nul
+if errorlevel 1 (
+    echo Installing Python dependencies...
+    python -m pip install -r requirements.txt -q
+) else (
+    echo [OK] Python dependencies already installed
+)
 
-REM -- 安装 mermaid-cli --
+REM -- Install mermaid-cli --
 echo.
-echo 正在安装 mermaid-cli（用于本地渲染 mermaid 图）...
+echo Installing mermaid-cli (for local mermaid rendering)...
 where mmdc >nul 2>nul
 if errorlevel 1 (
     npm install -g @mermaid-js/mermaid-cli
 ) else (
-    echo [OK] mermaid-cli 已安装
+    echo [OK] mermaid-cli installed
 )
 
 echo.
 echo ============================================
-echo   部署完成！正在启动服务...
+echo   Deploy completed. Starting service...
 echo ============================================
 echo.
-echo 用户可通过浏览器访问: http://本机IP:8090
+echo Visit in browser: http://localhost:8090
 echo.
 
-REM -- 启动服务 --
+REM -- Start service --
 python app.py
 
 pause
